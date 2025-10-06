@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>藤则 - 诗人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D3748',
+                        secondary: '#718096',
+                        accent: '#4A5568',
+                        light: '#F7FAFC',
+                        dark: '#1A202C'
+                    },
+                    fontFamily: {
+                        'serif-sc': ['Noto Serif SC', 'serif'],
+                        'serif-jp': ['Noto Serif JP', 'serif'],
+                        'serif-tc': ['Noto Serif TC', 'serif'],
+                        'serif-en': ['Noto Serif', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .poem-line {
+                @apply my-2 transition-all duration-300 hover:translate-x-2;
+            }
+            .fade-in {
+                animation: fadeIn 1s ease-in-out;
+            }
+            .slide-up {
+                animation: slideUp 0.8s ease-out;
+            }
+            .journal-item {
+                @apply flex items-start justify-between flex-wrap gap-2 py-1 border-b border-accent/10 last:border-0;
+            }
+            .journal-link {
+                @apply text-accent hover:text-primary transition-colors underline underline-offset-2;
+            }
+            .book-link {
+                @apply inline-flex items-center px-4 py-2 bg-primary text-light rounded-md hover:bg-primary/90 transition-colors text-sm mt-2 mr-2;
+            }
+            .book-item {
+                @apply bg-light p-6 rounded-lg shadow-sm mb-8 cursor-pointer transition-all duration-300 hover:shadow-md;
+            }
+            .exhibition-img {
+                @apply w-full h-auto object-cover rounded-lg shadow-sm transition-transform duration-300 hover:scale-[1.02];
+            }
+            .contact-item-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            .contact-item.active .contact-item-content {
+                max-height: 200px;
+                transition: max-height 0.5s ease-in;
+            }
+            .privacy-policy-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-out;
+            }
+            .privacy-policy.active .privacy-policy-content {
+                max-height: 2000px;
+                transition: max-height 1s ease-in;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-light text-primary font-serif-sc antialiased">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 bg-light/90 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wide" data-lang-key="header.title">藤则|TENGZE</a>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-secondary hover:text-primary transition-colors duration-300" data-lang-key="nav.about">关于</a>
+                    <a href="#works" class="nav-link text-secondary hover:text-primary transition-colors duration-300" data-lang-key="nav.works">作品</a>
+                    <a href="#publications" class="nav-link text-secondary hover:text-primary transition-colors duration-300" data-lang-key="nav.publications">发表与出版</a>
+                    <a href="#exhibitions" class="nav-link text-secondary hover:text-primary transition-colors duration-300" data-lang-key="nav.exhibitions">展览</a>
+                    <a href="#contact" class="nav-link text-secondary hover:text-primary transition-colors duration-300" data-lang-key="nav.contact">联系</a>
+                </nav>
+                
+                <!-- 语言切换按钮 -->
+                <div class="relative">
+                    <button id="lang-toggle" class="flex items-center space-x-1 text-sm border border-secondary px-3 py-1 rounded-full hover:bg-primary/5 transition-colors">
+                        <span id="current-lang">简体中文</span>
+                        <i class="fa fa-globe text-xs"></i>
+                    </button>
+                    <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-light rounded-lg shadow-md py-2 z-10">
+                        <a href="#" class="lang-option block px-4 py-2 text-sm hover:bg-accent/10 transition-colors" data-lang="zh">简体中文</a>
+                        <a href="#" class="lang-option block px-4 py-2 text-sm hover:bg-accent/10 transition-colors" data-lang="en">English</a>
+                        <a href="#" class="lang-option block px-4 py-2 text-sm hover:bg-accent/10 transition-colors" data-lang="tc">繁體中文</a>
+                        <a href="#" class="lang-option block px-4 py-2 text-sm hover:bg-accent/10 transition-colors" data-lang="jp">日本語</a>
+                    </div>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-primary hover:text-accent">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-light border-t animate-fadeIn">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#about" class="text-secondary hover:text-primary py-2 transition-colors duration-300" data-lang-key="nav.about">关于</a>
+                <a href="#works" class="text-secondary hover:text-primary py-2 transition-colors duration-300" data-lang-key="nav.works">作品</a>
+                <a href="#publications" class="text-secondary hover:text-primary py-2 transition-colors duration-300" data-lang-key="nav.publications">发表与出版</a>
+                <a href="#exhibitions" class="text-secondary hover:text-primary py-2 transition-colors duration-300" data-lang-key="nav.exhibitions">展览</a>
+                <a href="#contact" class="text-secondary hover:text-primary py-2 transition-colors duration-300" data-lang-key="nav.contact">联系</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="pt-24 pb-16">
+        <!-- 英雄区域 -->
+        <section class="container mx-auto px-4 mb-24 fade-in">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-tight mb-6" data-lang-key="hero.title">
+                    藤则 TENGZE
+                </h1>
+                <p class="text-[clamp(1.1rem,3vw,1.5rem)] text-secondary leading-relaxed mb-8 text-balance" data-lang-key="hero.subtitle">
+                    青年诗人 | Young Poet
+                </p>
+                <div class="w-20 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+        </section>
+        
+        <!-- 关于部分 -->
+        <section id="about" class="container mx-auto px-4 mb-24 slide-up">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-12 text-center" data-lang-key="about.title">关于 / About</h2>
+                
+                <div class="max-w-2xl mx-auto">
+                    <p class="text-lg leading-relaxed mb-4" data-lang-key="about.bio1">
+                        藤则，青年诗人，现居杭州。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-4" data-lang-key="about.bio2">
+                        系华语青年诗歌社群“裴安诗社”创办人之一。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-4" data-lang-key="about.bio3">
+                        诗歌作品见于国内外刊物，包括中国大陆《江南诗》《四川诗人》、中国香港《聲韻詩刊》、美国《纽约一行》《国际诗坛》，及加拿大《漂木诗刊》等。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-4" data-lang-key="about.bio4">
+                        诗歌作品曾在西安诗歌社群Vitamin Poem维他命诗的帮助下参加展览活动；作品Natural Walking入选北美WILDsound写作节。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-8" data-lang-key="about.bio5">
+                        著有诗集《午夜1點：枕頭裏的夢》（附英、日译本）。
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-1 bg-accent/10 text-accent rounded-full text-sm" data-lang-key="about.tag1">青年诗人</span>
+                        <span class="px-4 py-1 bg-accent/10 text-accent rounded-full text-sm" data-lang-key="about.tag2">05后</span>
+                        <span class="px-4 py-1 bg-accent/10 text-accent rounded-full text-sm" data-lang-key="about.tag3">裴安诗社创办人</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 代表作品 -->
+        <section id="works" class="container mx-auto px-4 mb-24 bg-accent/5 py-16 rounded-xl slide-up">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-12 text-center" data-lang-key="works.title">代表作品 / Selected Works</h2>
+                
+                <div class="space-y-16">
+                    <!-- 作品1 - 荆棘记 -->
+                    <div class="bg-light p-8 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md">
+                        <h3 class="text-xl md:text-2xl font-bold mb-6 text-center" data-lang-key="works.thorn.title">荆棘记</h3>
+                        <div class="max-w-xl mx-auto text-lg leading-loose text-center">
+                            <p class="poem-line" data-lang-key="works.thorn.line1">活生生的东西，在我手下，被揉成一团代词</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line2">人称，凌驾于视角之上。圈子收敛或发散地</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line3">持续运动，水的波纹来回振荡，触碰每个端点</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line4">我，站在最南端。你，同时是另一个我的影子</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line5">从北端向我投来光线，折射回去成了描述此时</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line6">唯一的我的相片。这就像河流从高处留下</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line7">不止息，也不回头；直到到达最深处的海沟</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line8">时间轴重启，你在太阳或者其他恒星的牵引下</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line9">瞬移到线圈的起点处再次出发。如果我是上帝</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line10">或者说你曾经当过上帝，那么我们就知道</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line11">另一视角下，所有故事都是一个环线</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line12">因为我身处其中的轨道，并不断经过</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line13">其他人的路径，旋转过程中和我身外的一切</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line14">擦肩而过。我拥有数不清的记忆，你可以</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line15">在其中，打捞任何影像，直到耗尽所有剧本</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line16">最后我们交叉着重叠，挂着荆棘丛留下的刺</p>
+                            <p class="poem-line" data-lang-key="works.thorn.line17">成为一个光滑的球体，这就是我的所有。</p>
+                            <p class="poem-line mt-6 opacity-70 text-sm" data-lang-key="works.source">—— 选自《午夜1點：枕頭裏的夢》</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 作品2 - 二手烟循环 -->
+                    <div class="bg-light p-8 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md">
+                        <h3 class="text-xl md:text-2xl font-bold mb-6 text-center" data-lang-key="works.secondhand.title">二手烟循环</h3>
+                        <div class="max-w-xl mx-auto text-lg leading-loose text-center">
+                            <p class="poem-line" data-lang-key="works.secondhand.line1">如果魂灵可以穿透一切，你是否愿意</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line2">在地球的两个极点搜索我的痕迹</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line3">我从南极站着看天空，你却在北极犯困</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line4">我从来没有看到过的画面施舍给你的脑海</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line5">太阳有太阳风，月亮有陨石坑</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line6">白色乌鸦也一样有黑色的羽毛</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line7">从羽毛上用你的指尖传达给我触觉的信号</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line8">柔软如浸在血泊里的老鹰尸体，你们</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line9">在不给它自由选择的情况下宣布它的身份</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line10">直至永恒，污名刻在麻雀娇小心脏上代代流传</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line11">于是你在沉默中打破沉默，在黑暗中成为黑暗</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line12">在你站着的冰层上，脚底下是几亿年前的石像</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line13">当时的工匠，已经可以雕刻出现在的风格</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line14">——叼着香烟穿着西装的人造神，在舞台上</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line15">听坐席上的追随者鼓掌欢呼，如果获得</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line16">能让他笑起来的吹捧，他会假意自谦</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line17">然后把铅字融入灌着老鹰血的水管，通向</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line18">没有人在意的用水保护区。这样子，我们</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line19">就可以从乌鸦留下来的照片里看到你的线索</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line20">你隐藏在虫卵里，贪婪地吸食所谓害虫的养分</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line21">同时你也不能直视蝴蝶和蜻蜓的俯视</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line22">你去啄食别人，一开始是羽毛，仍然柔软</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line23">后来你嚣张了，你看不起老鹰的飞行高度</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line24">金属，被你滥用，最终我又回忆起你在北极</p>
+                            <p class="poem-line" data-lang-key="works.secondhand.line25">犯困的场景：那时我在看星星。</p>
+                            <p class="poem-line mt-6 opacity-70 text-sm" data-lang-key="works.source">—— 选自《午夜1點：枕頭裏的夢》</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 作品3 - Natural Walking（英文作品后置，字号缩小） -->
+                    <div class="bg-light p-8 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md">
+                        <h3 class="text-xl md:text-2xl font-bold mb-6 text-center" data-lang-key="works.natural.title">Natural Walking</h3>
+                        <div class="max-w-xl mx-auto text-xs sm:text-sm leading-loose italic">
+                            <p class="font-bold my-4" data-lang-key="works.natural.part1">i. Dust-Filled Afternoon</p>
+                            <p class="poem-line">The rain has finally stopped. Yet, something inexplicably unsettling lingers beneath the surface—a perplexing feeling.</p>
+                            <p class="poem-line">It started one afternoon long ago, this persistent, unshakable dread.</p>
+                            <p class="poem-line">Like autumn arriving, leaves turning into rainwater, I worry that stepping on them will lead only to emptiness,</p>
+                            <p class="poem-line">afraid to tread firmly. My hands feel utterly listless. I turn my head and glance askance.</p>
+                            <p class="poem-line">The reflection in the mirror is hard to accept. I look away, and just like that, no evidence remains.</p>
+                            
+                            <p class="font-bold my-4" data-lang-key="works.natural.part2">ii. Mirror</p>
+                            <p class="poem-line">A wild boar that escaped the pigsty digs at the dirt with its snout. I heard something happened down south,</p>
+                            <p class="poem-line">and the north has begun to snow. In the heart of the forest, the boar digs its hole.</p>
+                            <p class="poem-line">The moment I turn off the light, this boar—suddenly leaps into my mind, digging.</p>
+                            <p class="poem-line">You close your eyes, yet you sense it: in the heart of the forest, a wild boar is digging a hole.</p>
+                            <p class="poem-line">Even when we become two stones leaning against one another, breathing the air that rises around us,</p>
+                            <p class="poem-line">the image of the boar digging remains.</p>
+                            
+                            <p class="font-bold my-4" data-lang-key="works.natural.part3">iii. This Century</p>
+                            <p class="poem-line">Modern cities have no walls; I am someone who lives in a modern city.</p>
+                            <p class="poem-line">Yet, in the end, the city gives birth to new walls. Ports with walls resemble dragons with broken wings.</p>
+                            <p class="poem-line">Jade is still buried beneath the earth, but its surface is coated with a layer of dust,</p>
+                            <p class="poem-line">ash sifted down by city dwellers. People upon the walls wait for the jade below.</p>
+                            <p class="poem-line">Suddenly falling silent, like clouds sealing their lips. A dragon flies among the clouds, new walls.</p>
+                            <p class="poem-line">They block the clouds outside the city.</p>
+                            
+                            <p class="font-bold my-4" data-lang-key="works.natural.part4">iv. Lotus Blossoms</p>
+                            <p class="poem-line">I stand on the stone tiles by the lake. A wild duck swims out from behind the lotus leaves.</p>
+                            <p class="poem-line">Pink and white blend together. Back in summer, or perhaps it was spring, the blossoms came to life.</p>
+                            <p class="poem-line">I stand on the shore watching the flowers, but my thoughts can't settle on them.</p>
+                            <p class="poem-line">My eyes seem to see the blossoms, yet the image is unclear. My stomach is empty, though I'm not conscious of the hunger.</p>
+                            <p class="poem-line">I walk on, hollow, not knowing where I'm going. Everyone else seems to have a destination.</p>
+                            <p class="poem-line">I can only watch from the sidelines, wander aimlessly, with no idea of the destination.</p>
+                            <p class="poem-line">The wild duck, deep within the lotus leaves—I still don't know where to go.</p>
+                            
+                            <p class="poem-line mt-6 opacity-70 text-sm" data-lang-key="works.natural.source">—— 收录于WILDsound Writing Festival</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 发表与出版 -->
+        <section id="publications" class="container mx-auto px-4 mb-24 slide-up">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-12 text-center" data-lang-key="publications.title">发表与出版 / Publications</h2>
+                
+                <!-- 诗集部分 -->
+                <div class="mb-16">
+                    <h3 class="text-xl font-bold mb-6 pb-2 border-b border-accent/20" data-lang-key="publications.books">诗集 / Books</h3>
+                    
+                    <!-- 诗集1 - 午夜1點：枕頭裏的夢（无图片） -->
+                    <div class="book-item" id="book-1">
+                        <div class="flex items-start justify-between">
+                            <div class="w-full">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-xl font-bold" data-lang-key="publications.book.title">《午夜1點：枕頭裏的夢》</h4>
+                                    <button class="text-accent hover:text-primary transition-colors book-details-toggle flex items-center">
+                                        <span data-lang-key="publications.book.toggle-text" class="mr-1">展示详情/购买/下载</span>
+                                        <i class="fa fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                                <p class="text-secondary mt-2" data-lang-key="publications.book.info">附英、日译本 | 独立出版，2023年</p>
+                                
+                                <!-- 详细信息 (默认隐藏) -->
+                                <div class="book-details hidden mt-6">
+                                    <div class="bg-accent/5 p-4 rounded-lg">
+                                        <p class="font-bold mb-3" data-lang-key="publications.book.isbn">國際書號 ISBN</p>
+                                        <p class="text-secondary mb-4">9798262196296 / 9798262352425</p>
+                                        
+                                        <h5 class="font-bold mb-3" data-lang-key="publications.book.purchase">购买链接 / Purchase Links</h5>
+                                        <div class="mb-4">
+                                            <p class="font-medium" data-lang-key="publications.book.traditional">繁体中文版</p>
+                                            <a href="https://www.amazon.com/dp/B0FNZMH719" target="_blank" class="book-link">
+                                                <i class="fa fa-amazon mr-2"></i>Amazon
+                                            </a>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <p class="font-medium" data-lang-key="publications.book.english">英文版</p>
+                                            <a href="https://www.amazon.com/dp/B0FNX4JWGR" target="_blank" class="book-link">
+                                                <i class="fa fa-amazon mr-2"></i>Amazon
+                                            </a>
+                                            <a href="https://www.amazon.com/dp/B0FNXB4BRH" target="_blank" class="book-link">
+                                                <i class="fa fa-amazon mr-2"></i>Amazon
+                                            </a>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <p class="font-medium" data-lang-key="publications.book.japanese">日文版</p>
+                                            <a href="https://www.amazon.com/dp/B0FP5NVT2F" target="_blank" class="book-link">
+                                                <i class="fa fa-amazon mr-2"></i>Amazon
+                                            </a>
+                                            <a href="https://www.amazon.com/dp/B0FP2X2X7L" target="_blank" class="book-link">
+                                                <i class="fa fa-amazon mr-2"></i>Amazon
+                                            </a>
+                                        </div>
+                                        
+                                        <div>
+                                            <p class="font-medium" data-lang-key="publications.book.download">电子版下载 / E-book Download</p>
+                                            <a href="https://zh.z-library.sk/book/119579666/fa7ebb/%E5%8D%88%E5%A4%9C1%E9%BB%9E%E6%9E%95%E9%A0%AD%E8%A3%8F%E7%9A%84%E8%A9%A9-%E7%B5%A6%E5%A4%9C%E6%99%9A%E7%9A%84%E8%A9%A9.html" target="_blank" class="book-link">
+                                                <i class="fa fa-download mr-2"></i><span data-lang-key="publications.book.chinese">中文版</span>
+                                            </a>
+                                            <a href="https://zh.z-library.sk/book/119579669/5a62cf/poems-in-the-pillow-at-1-am-night-a-collection-of-latenight-verses.html" target="_blank" class="book-link">
+                                                <i class="fa fa-download mr-2"></i><span data-lang-key="publications.book.english">英文版</span>
+                                            </a>
+                                            <a href="https://zh.z-library.sk/book/119579671/831639/%E5%8D%88%E5%89%8D-1-%E6%99%82-%E6%9E%95%E3%81%AE%E4%B8%AD%E3%81%AE%E8%A9%A9-%E5%A4%9C%E3%81%AB%E6%8D%A7%E3%81%92%E3%82%8B%E8%A9%A9.html" target="_blank" class="book-link">
+                                                <i class="fa fa-download mr-2"></i><span data-lang-key="publications.book.japanese">日文版</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-6">
+                                        <h5 class="font-bold mb-3" data-lang-key="publications.book.review">诗集评介 / Book Review</h5>
+                                        <div class="prose prose-lg max-w-none text-secondary">
+                                            <p class="mb-4" data-lang-key="publications.book.review1">这部同时推出繁体中文/英文/日文版的诗集，不仅是诗人青春岁月的诗性凝结，更像是一场在午夜时分展开的哲思之旅，让每一位读者在诗句的缠绕中，洗涤白日的喧嚣，触摸灵魂的澄澈。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 期刊发表 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 pb-2 border-b border-accent/20" data-lang-key="publications.journals">期刊发表 / Journals</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 中国大陆期刊 -->
+                        <div class="mb-6 md:mb-0">
+                            <h4 class="font-bold mb-3" data-lang-key="publications.journals.china">中国大陆 / Mainland China</h4>
+                            <div class="space-y-1 pl-2">
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j1">《江南诗》2025年第4期</span>
+                                    <a href="https://mp.weixin.qq.com/s/rdtEJzKz6RFoBpvMywHAeg" target="_blank" class="journal-link text-sm">
+                                        <i class="fa fa-external-link mr-1"></i><span data-lang-key="publications.journals.link">链接</span>
+                                    </a>
+                                </div>
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j2">《四川诗人》2025年第3期</span>
+                                    <a href="https://mp.weixin.qq.com/s/092xBJzAdbRgmUI5d0eaaQ" target="_blank" class="journal-link text-sm">
+                                        <i class="fa fa-external-link mr-1"></i><span data-lang-key="publications.journals.link">链接</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 中国香港期刊 -->
+                        <div class="mb-6 md:mb-0">
+                            <h4 class="font-bold mb-3" data-lang-key="publications.journals.hk">中国香港 / Hong Kong</h4>
+                            <div class="space-y-1 pl-2">
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j3">《聲韻詩刊》第83期</span>
+                                    <a href="https://vvpoetry.com/2025/06/26/issue-83/" target="_blank" class="journal-link text-sm">
+                                        <i class="fa fa-external-link mr-1"></i><span data-lang-key="publications.journals.link">链接</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 美国期刊及文学节 -->
+                        <div>
+                            <h4 class="font-bold mb-3" data-lang-key="publications.journals.us">美国 / United States</h4>
+                            <div class="space-y-1 pl-2">
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j4">《纽约一行诗刊》2025年9月第3期（总第19期）</span>
+                                    <a href="https://mp.weixin.qq.com/s/I98wAmYD_fVMya4ky07h0w" target="_blank" class="journal-link text-sm">
+                                        <i class="fa fa-external-link mr-1"></i><span data-lang-key="publications.journals.link">链接</span>
+                                    </a>
+                                </div>
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j5">《国际诗坛》2025年秋季卷第20期</span>
+                                    <span class="text-secondary text-sm">-</span>
+                                </div>
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j6">Natural Walking入选纽约WILDsound写作节</span>
+                                    <a href="https://festivalforpoetry.com/2025/09/30/nature-poem-natural-walking-by-tengze-zhang/" target="_blank" class="journal-link text-sm">
+                                        <i class="fa fa-external-link mr-1"></i><span data-lang-key="publications.journals.link">链接</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 加拿大期刊 -->
+                        <div>
+                            <h4 class="font-bold mb-3" data-lang-key="publications.journals.ca">加拿大 / Canada</h4>
+                            <div class="space-y-1 pl-2">
+                                <div class="journal-item">
+                                    <span data-lang-key="publications.journals.j7">《漂木诗刊》</span>
+                                    <span class="text-secondary text-sm">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 展览模块 -->
+        <section id="exhibitions" class="container mx-auto px-4 mb-24 slide-up">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-12 text-center" data-lang-key="exhibitions.title">展览 / Exhibitions</h2>
+                
+                <!-- 第一行：4张图片 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="1.jpg" alt="展览作品1" class="exhibition-img">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="2.jpg" alt="展览作品2" class="exhibition-img">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="3.jpg" alt="展览作品3" class="exhibition-img">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="4.jpg" alt="展览作品4" class="exhibition-img">
+                    </div>
+                </div>
+                
+                <!-- 第二行：2张图片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="5.jpg" alt="展览作品5" class="exhibition-img">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="6.jpg" alt="展览作品6" class="exhibition-img">
+                    </div>
+                </div>
+                
+                <!-- 第三行：1张图片 -->
+                <div class="mb-6">
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="7.jpg" alt="展览作品7" class="exhibition-img">
+                    </div>
+                </div>
+                
+                <!-- 第四行：1张图片 -->
+                <div>
+                    <div class="overflow-hidden rounded-lg shadow-sm">
+                        <img src="8.jpg" alt="展览作品8" class="exhibition-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 联系部分 -->
+        <section id="contact" class="container mx-auto px-4 mb-12 slide-up">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-8" data-lang-key="contact.title">联系 / Contact</h2>
+                <p class="text-lg text-secondary mb-10" data-lang-key="contact.description">欢迎就诗歌创作与交流进行联系</p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-8 md:space-y-0 md:space-x-12 mb-12">
+                    <!-- 邮件 -->
+                    <div class="contact-item cursor-pointer w-full md:w-auto">
+                        <div class="flex flex-col items-center text-accent hover:text-primary transition-colors">
+                            <i class="fa fa-envelope text-2xl mb-2"></i>
+                            <span data-lang-key="contact.email">邮件</span>
+                            <i class="fa fa-chevron-down mt-1 text-xs transition-transform duration-300"></i>
+                        </div>
+                        <div class="contact-item-content mt-3">
+                            <a href="mailto:1709691060@qq.com" class="flex justify-center items-center text-accent hover:text-primary transition-colors">
+                                <span>1709691060@qq.com</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 公众号 -->
+                    <div class="contact-item cursor-pointer w-full md:w-auto">
+                        <div class="flex flex-col items-center text-accent hover:text-primary transition-colors">
+                            <i class="fa fa-weixin text-2xl mb-2"></i>
+                            <span data-lang-key="contact.wechat">公众号</span>
+                            <i class="fa fa-chevron-down mt-1 text-xs transition-transform duration-300"></i>
+                        </div>
+                        <div class="contact-item-content mt-3">
+                            <div class="w-40 h-40 bg-light border border-accent/10 rounded-lg flex items-center justify-center mx-auto">
+                                <img src="9.jpg" alt="公众号二维码" class="w-32 h-32 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-sm text-secondary italic mb-4" data-lang-key="contact.copyright">
+                    © 2025 藤则诗人主页 | Teng Ze Poet. 保留所有权利。
+                </div>
+                
+                <!-- 隐私政策 -->
+                <div class="privacy-policy cursor-pointer">
+                    <button class="text-accent hover:text-primary transition-colors text-sm underline flex items-center mx-auto">
+                        <span data-lang-key="privacy.title">隐私政策</span>
+                        <i class="fa fa-chevron-down ml-1 text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="privacy-policy-content mt-4 text-left text-sm text-secondary px-4 md:px-8 max-w-lg mx-auto bg-accent/5 p-4 rounded-lg overflow-hidden">
+                        <p class="font-bold mb-2" data-lang-key="privacy.heading">网站隐私政策</p>
+                        <p class="text-xs opacity-75 mb-4" data-lang-key="privacy.last-updated">（最后更新：2025年10月6日）</p>
+                        
+                        <h4 class="font-bold mt-4 mb-2" data-lang-key="privacy.copyright-title">一、版权声明</h4>
+                        <p class="mb-2" data-lang-key="privacy.copyright-1">1.本站所有诗歌作品（含电子文本）均受《中华人民共和国著作权法》和国际著作权保护法保护，诗集已获得ISBN国际书号及电子作品原创保护。</p>
+                        <p class="mb-2" data-lang-key="privacy.copyright-2">2.网站所有图片未经授权均禁止复制、修改或商业性使用。</p>
+                        <p class="mb-2" data-lang-key="privacy.copyright-3">3.用户可通过1709691060@qq.com申请作品转载授权，需注明作者及原文链接。未经本人书面授权进行商业盈利性质的转载、复制、印刷、销售等行为，均保留法律追诉权利。</p>
+                        
+                        <h4 class="font-bold mt-4 mb-2" data-lang-key="privacy.info-collection-title">二、信息收集范围</h4>
+                        <p class="mb-2" data-lang-key="privacy.info-collection-1">1.必要数据：访问IP、设备类型</p>
+                        <p class="mb-2" data-lang-key="privacy.info-collection-2">2.可选数据：通过邮箱联系时留下的通讯信息</p>
+                        
+                        <h4 class="font-bold mt-4 mb-2" data-lang-key="privacy.third-party-title">三、第三方服务</h4>
+                        <p class="mb-2" data-lang-key="privacy.third-party-1">使用Github Pages平台基础服务，其数据规范参见GitHub General Privacy Statement - GitHub Docs。</p>
+                        
+                        <h4 class="font-bold mt-4 mb-2" data-lang-key="privacy.user-rights-title">四、用户权利</h4>
+                        <p class="mb-2" data-lang-key="privacy.user-rights-1">自由访问本网站。</p>
+                        
+                        <h4 class="font-bold mt-4 mb-2" data-lang-key="privacy.policy-updates-title">五、政策更新</h4>
+                        <p class="mb-2" data-lang-key="privacy.policy-updates-1">修订时将在本网站公示更新，所有隐私政策修改与解释权利均归藤则所有。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-light py-8">
+        <div class="container mx-auto px-4 text-center text-sm opacity-70">
+            <p data-lang-key="footer.text">本网站设计旨在展示藤则的诗歌创作与文学活动</p>
+        </div>
+    </footer>
+
+    <script>
+        // 语言文本数据 - 包含所有语言的隐私政策翻译和诗歌翻译
+        const translations = {
+            zh: {
+                "header.title": "藤则|TENGZE",
+                "nav.about": "关于",
+                "nav.works": "作品",
+                "nav.publications": "发表与出版",
+                "nav.exhibitions": "展览",
+                "nav.contact": "联系",
+                "hero.title": "藤则<br>TENGZE",
+                "hero.subtitle": "青年诗人 | Young Poet",
+                "about.title": "关于 / About",
+                "about.bio1": "藤则，青年诗人，现居杭州。",
+                "about.bio2": "系华语青年诗歌社群“裴安诗社”创办人之一。",
+                "about.bio3": "诗歌作品见于国内外刊物，包括中国大陆《江南诗》《四川诗人》、中国香港《聲韻詩刊》、美国《纽约一行》《国际诗坛》，及加拿大《漂木诗刊》等。",
+                "about.bio4": "诗歌作品曾在西安诗歌社群Vitamin Poem维他命诗的帮助下参加展览活动；作品Natural Walking入选北美WILDsound写作节。",
+                "about.bio5": "著有诗集《午夜1點：枕頭裏的夢》（附英、日译本）。",
+                "about.tag1": "青年诗人",
+                "about.tag2": "05后",
+                "about.tag3": "裴安诗社创办人",
+                "works.title": "代表作品 / Selected Works",
+                "works.thorn.title": "荆棘记",
+                "works.thorn.line1": "活生生的东西，在我手下，被揉成一团代词",
+                "works.thorn.line2": "人称，凌驾于视角之上。圈子收敛或发散地",
+                "works.thorn.line3": "持续运动，水的波纹来回振荡，触碰每个端点",
+                "works.thorn.line4": "我，站在最南端。你，同时是另一个我的影子",
+                "works.thorn.line5": "从北端向我投来光线，折射回去成了描述此时",
+                "works.thorn.line6": "唯一的我的相片。这就像河流从高处留下",
+                "works.thorn.line7": "不止息，也不回头；直到到达最深处的海沟",
+                "works.thorn.line8": "时间轴重启，你在太阳或者其他恒星的牵引下",
+                "works.thorn.line9": "瞬移到线圈的起点处再次出发。如果我是上帝",
+                "works.thorn.line10": "或者说你曾经当过上帝，那么我们就知道",
+                "works.thorn.line11": "另一视角下，所有故事都是一个环线",
+                "works.thorn.line12": "因为我身处其中的轨道，并不断经过",
+                "works.thorn.line13": "其他人的路径，旋转过程中和我身外的一切",
+                "works.thorn.line14": "擦肩而过。我拥有数不清的记忆，你可以",
+                "works.thorn.line15": "在其中，打捞任何影像，直到耗尽所有剧本",
+                "works.thorn.line16": "最后我们交叉着重叠，挂着荆棘丛留下的刺",
+                "works.thorn.line17": "成为一个光滑的球体，这就是我的所有。",
+                "works.secondhand.title": "二手烟循环",
+                "works.secondhand.line1": "如果魂灵可以穿透一切，你是否愿意",
+                "works.secondhand.line2": "在地球的两个极点搜索我的痕迹",
+                "works.secondhand.line3": "我从南极站着看天空，你却在北极犯困",
+                "works.secondhand.line4": "我从来没有看到过的画面施舍给你的脑海",
+                "works.secondhand.line5": "太阳有太阳风，月亮有陨石坑",
+                "works.secondhand.line6": "白色乌鸦也一样有黑色的羽毛",
+                "works.secondhand.line7": "从羽毛上用你的指尖传达给我触觉的信号",
+                "works.secondhand.line8": "柔软如浸在血泊里的老鹰尸体，你们",
+                "works.secondhand.line9": "在不给它自由选择的情况下宣布它的身份",
+                "works.secondhand.line10": "直至永恒，污名刻在麻雀娇小心脏上代代流传",
+                "works.secondhand.line11": "于是你在沉默中打破沉默，在黑暗中成为黑暗",
+                "works.secondhand.line12": "在你站着的冰层上，脚底下是几亿年前的石像",
+                "works.secondhand.line13": "当时的工匠，已经可以雕刻出现在的风格",
+                "works.secondhand.line14": "——叼着香烟穿着西装的人造神，在舞台上",
+                "works.secondhand.line15": "听坐席上的追随者鼓掌欢呼，如果获得",
+                "works.secondhand.line16": "能让他笑起来的吹捧，他会假意自谦",
+                "works.secondhand.line17": "然后把铅字融入灌着老鹰血的水管，通向",
+                "works.secondhand.line18": "没有人在意的用水保护区。这样子，我们",
+                "works.secondhand.line19": "就可以从乌鸦留下来的照片里看到你的线索",
+                "works.secondhand.line20": "你隐藏在虫卵里，贪婪地吸食所谓害虫的养分",
+                "works.secondhand.line21": "同时你也不能直视蝴蝶和蜻蜓的俯视",
+                "works.secondhand.line22": "你去啄食别人，一开始是羽毛，仍然柔软",
+                "works.secondhand.line23": "后来你嚣张了，你看不起老鹰的飞行高度",
+                "works.secondhand.line24": "金属，被你滥用，最终我又回忆起你在北极",
+                "works.secondhand.line25": "犯困的场景：那时我在看星星。",
+                "works.natural.title": "Natural Walking",
+                "works.natural.part1": "i. Dust-Filled Afternoon",
+                "works.natural.part2": "ii. Mirror",
+                "works.natural.part3": "iii. This Century",
+                "works.natural.part4": "iv. Lotus Blossoms",
+                "works.natural.source": "—— 收录于WILDsound Writing Festival",
+                "works.source": "—— 选自《午夜1點：枕頭裏的夢》",
+                "publications.title": "发表与出版 / Publications",
+                "publications.books": "诗集 / Books",
+                "publications.book.title": "《午夜1點：枕頭裏的夢》",
+                "publications.book.info": "附英、日译本 | 独立出版，2023年",
+                "publications.book.toggle-text": "展示详情/购买/下载",
+                "publications.book.isbn": "國際書號 ISBN",
+                "publications.book.purchase": "购买链接 / Purchase Links",
+                "publications.book.traditional": "繁体中文版",
+                "publications.book.english": "英文版",
+                "publications.book.japanese": "日文版",
+                "publications.book.download": "电子版下载 / E-book Download",
+                "publications.book.chinese": "中文版",
+                "publications.book.review": "诗集评介 / Book Review",
+                "publications.book.review1": "这部同时推出繁体中文/英文/日文版的诗集，不仅是诗人青春岁月的诗性凝结，更像是一场在午夜时分展开的哲思之旅，让每一位读者在诗句的缠绕中，洗涤白日的喧嚣，触摸灵魂的澄澈。",
+                "publications.journals": "期刊发表 / Journals",
+                "publications.journals.china": "中国大陆 / Mainland China",
+                "publications.journals.hk": "中国香港 / Hong Kong",
+                "publications.journals.us": "美国 / United States",
+                "publications.journals.ca": "加拿大 / Canada",
+                "publications.journals.j1": "《江南诗》2025年第4期",
+                "publications.journals.j2": "《四川诗人》2025年第3期",
+                "publications.journals.j3": "《聲韻詩刊》第83期",
+                "publications.journals.j4": "《纽约一行诗刊》2025年9月第3期（总第19期）",
+                "publications.journals.j5": "《国际诗坛》2025年秋季卷第20期",
+                "publications.journals.j6": "Natural Walking入选纽约WILDsound写作节",
+                "publications.journals.j7": "《漂木诗刊》",
+                "publications.journals.link": "链接",
+                "exhibitions.title": "展览 / Exhibitions",
+                "contact.title": "联系 / Contact",
+                "contact.description": "欢迎就诗歌创作与交流进行联系",
+                "contact.email": "邮件",
+                "contact.wechat": "公众号",
+                "contact.copyright": "© 2025 藤则诗人主页 | Teng Ze Poet. 保留所有权利。",
+                "footer.text": "本网站设计旨在展示藤则的诗歌创作与文学活动",
+                "privacy.title": "隐私政策",
+                "privacy.heading": "网站隐私政策",
+                "privacy.last-updated": "（最后更新：2025年10月6日）",
+                "privacy.copyright-title": "一、版权声明",
+                "privacy.copyright-1": "1.本站所有诗歌作品（含电子文本）均受《中华人民共和国著作权法》和国际著作权保护法保护，诗集已获得ISBN国际书号及电子作品原创保护。",
+                "privacy.copyright-2": "2.网站所有图片未经授权均禁止复制、修改或商业性使用。",
+                "privacy.copyright-3": "3.用户可通过1709691060@qq.com申请作品转载授权，需注明作者及原文链接。未经本人书面授权进行商业盈利性质的转载、复制、印刷、销售等行为，均保留法律追诉权利。",
+                "privacy.info-collection-title": "二、信息收集范围",
+                "privacy.info-collection-1": "1.必要数据：访问IP、设备类型",
+                "privacy.info-collection-2": "2.可选数据：通过邮箱联系时留下的通讯信息",
+                "privacy.third-party-title": "三、第三方服务",
+                "privacy.third-party-1": "使用Github Pages平台基础服务，其数据规范参见GitHub General Privacy Statement - GitHub Docs。",
+                "privacy.user-rights-title": "四、用户权利",
+                "privacy.user-rights-1": "自由访问本网站。",
+                "privacy.policy-updates-title": "五、政策更新",
+                "privacy.policy-updates-1": "修订时将在本网站公示更新，所有隐私政策修改与解释权利均归藤则所有。"
+            },
+            en: {
+                "header.title": "TENGZE|藤则",
+                "nav.about": "About",
+                "nav.works": "Works",
+                "nav.publications": "Publications",
+                "nav.exhibitions": "Exhibitions",
+                "nav.contact": "Contact",
+                "hero.title": "TENGZE 藤则",
+                "hero.subtitle": "Young Poet | 青年诗人",
+                "about.title": "About / 关于",
+                "about.bio1": "Teng Ze, a young poet, currently lives in Hangzhou.",
+                "about.bio2": "He is one of the founders of the Chinese youth poetry community 'Pei'an Poetry Society'.",
+                "about.bio3": "His poems have appeared in domestic and international journals, including 'Jiangnan Poetry' and 'Sichuan Poets' (Mainland China), 'Voice & Rhyme' (Hong Kong, China), 'New York Quarterly' and 'International Poetry' (USA), and 'Driftwood Poetry' (Canada), among others.",
+                "about.bio4": "His poetry has been exhibited with the help of Xi'an poetry community Vitamin Poem; his work 'Natural Walking' was selected for the North American WILDsound Writing Festival.",
+                "about.bio5": "He is the author of the poetry collection '1 AM: Dreams in the Pillow' (with English and Japanese translations).",
+                "about.tag1": "Young Poet",
+                "about.tag2": "Post-2005",
+                "about.tag3": "Pei'an Poetry Society Founder",
+                "works.title": "Selected Works / 代表作品",
+                "works.thorn.title": "Thorn Records",
+                "works.thorn.line1": "Living things, in my hands, are crumpled into a mass of pronouns",
+                "works.thorn.line2": "Personhood, overriding perspective. Circles converge or diverge",
+                "works.thorn.line3": "in constant motion, ripples of water oscillate back and forth, touching every endpoint",
+                "works.thorn.line4": "I stand at the southernmost point. You, simultaneously the shadow of another me",
+                "works.thorn.line5": "cast light from the northern end to me, refracted back to describe this moment",
+                "works.thorn.line6": "the only photo of me. It's like a river flowing from a height",
+                "works.thorn.line7": "without rest, without turning back; until reaching the deepest trench",
+                "works.thorn.line8": "The timeline restarts, you, under the traction of the sun or other stars",
+                "works.thorn.line9": "teleport to the starting point of the coil to set off again. If I were God",
+                "works.thorn.line10": "or if you had once been God, then we would know",
+                "works.thorn.line11": "from another perspective, all stories are a loop",
+                "works.thorn.line12": "because I am in the orbit, constantly passing",
+                "works.thorn.line13": "through others' paths, passing everything outside myself during rotation",
+                "works.thorn.line14": "brushing past. I have countless memories, from which you can",
+                "works.thorn.line15": "salvage any image until all scripts are exhausted",
+                "works.thorn.line16": "finally we overlap intersectingly, hanging thorns left by the brambles",
+                "works.thorn.line17": "becoming a smooth sphere, that is all I have.",
+                "works.secondhand.title": "Secondhand Smoke Cycle",
+                "works.secondhand.line1": "If souls can penetrate everything, would you be willing",
+                "works.secondhand.line2": "to search for my traces at the two poles of the earth",
+                "works.secondhand.line3": "I stand at the South Pole watching the sky, while you doze at the North Pole",
+                "works.secondhand.line4": "scenes I've never seen are bestowed upon your mind",
+                "works.secondhand.line5": "The sun has solar winds, the moon has craters",
+                "works.secondhand.line6": "white crows also have black feathers",
+                "works.secondhand.line7": "from the feathers, your fingertips convey tactile signals to me",
+                "works.secondhand.line8": "soft as an eagle's corpse soaked in blood, you",
+                "works.secondhand.line9": "declare its identity without giving it freedom of choice",
+                "works.secondhand.line10": "for eternity, stigma engraved on the sparrow's delicate heart, passed down through generations",
+                "works.secondhand.line11": "thus you break silence in silence, become darkness in darkness",
+                "works.secondhand.line12": "on the ice where you stand, beneath your feet are stone statues from hundreds of millions of years ago",
+                "works.secondhand.line13": "craftsmen of that time could already carve in today's style",
+                "works.secondhand.line14": "—— artificial gods smoking cigarettes and wearing suits, on stage",
+                "works.secondhand.line15": "listening to followers in the audience clapping and cheering, if receiving",
+                "works.secondhand.line16": "flattery that makes him laugh, he will pretend to be modest",
+                "works.secondhand.line17": "then incorporate lead characters into water pipes filled with eagle blood, leading to",
+                "works.secondhand.line18": "water protection areas no one cares about. In this way, we",
+                "works.secondhand.line19": "can see your clues in the photos left by crows",
+                "works.secondhand.line20": "you hide in insect eggs, greedily sucking nutrients from so-called pests",
+                "works.secondhand.line21": "yet you cannot look directly at the俯视 of butterflies and dragonflies",
+                "works.secondhand.line22": "you peck at others, at first feathers, still soft",
+                "works.secondhand.line23": "later you became arrogant, looking down on the eagle's flying height",
+                "works.secondhand.line24": "metal, abused by you, finally I recall you at the North Pole",
+                "works.secondhand.line25": "dozing: at that time I was watching the stars.",
+                "works.natural.title": "Natural Walking",
+                "works.natural.part1": "i. Dust-Filled Afternoon",
+                "works.natural.part2": "ii. Mirror",
+                "works.natural.part3": "iii. This Century",
+                "works.natural.part4": "iv. Lotus Blossoms",
+                "works.natural.source": "—— Included in WILDsound Writing Festival",
+                "works.source": "—— From '1 AM: Dreams in the Pillow'",
+                "publications.title": "Publications / 发表与出版",
+                "publications.books": "Books / 诗集",
+                "publications.book.title": "'1 AM: Dreams in the Pillow'",
+                "publications.book.info": "With English and Japanese translations | Independent publication, 2023",
+                "publications.book.toggle-text": "Show details/Purchase/Download",
+                "publications.book.isbn": "ISBN",
+                "publications.book.purchase": "Purchase Links / 购买链接",
+                "publications.book.traditional": "Traditional Chinese Edition",
+                "publications.book.english": "English Edition",
+                "publications.book.japanese": "Japanese Edition",
+                "publications.book.download": "E-book Download / 电子版下载",
+                "publications.book.chinese": "Chinese Edition",
+                "publications.book.review": "Book Review / 诗集评介",
+                "publications.book.review1": "This collection, published simultaneously in Traditional Chinese, English, and Japanese, is not only a poetic condensation of the poet's youth but also a philosophical journey unfolding at midnight, allowing every reader to wash away the noise of the day and touch the clarity of the soul through the intertwined verses.",
+                "publications.journals": "Journals / 期刊发表",
+                "publications.journals.china": "Mainland China / 中国大陆",
+                "publications.journals.hk": "Hong Kong / 中国香港",
+                "publications.journals.us": "United States / 美国",
+                "publications.journals.ca": "Canada / 加拿大",
+                "publications.journals.j1": "'Jiangnan Poetry' Issue 4, 2025",
+                "publications.journals.j2": "'Sichuan Poets' Issue 3, 2025",
+                "publications.journals.j3": "'Voice & Rhyme' Issue 83",
+                "publications.journals.j4": "'New York Quarterly' September Issue 3, 2025 (Total Issue 19)",
+                "publications.journals.j5": "'International Poetry' Autumn Volume Issue 20, 2025",
+                "publications.journals.j6": "Natural Walking selected for New York WILDsound Writing Festival",
+                "publications.journals.j7": "'Driftwood Poetry'",
+                "publications.journals.link": "Link",
+                "exhibitions.title": "Exhibitions / 展览",
+                "contact.title": "Contact / 联系",
+                "contact.description": "Welcome to contact regarding poetry creation and exchanges",
+                "contact.email": "Email",
+                "contact.wechat": "Official Account",
+                "contact.copyright": "© 2025 Teng Ze Poet. All rights reserved.",
+                "footer.text": "This website is designed to showcase Teng Ze's poetic creation and literary activities",
+                "privacy.title": "Privacy Policy",
+                "privacy.heading": "Website Privacy Policy",
+                "privacy.last-updated": "(Last updated: October 6, 2025)",
+                "privacy.copyright-title": "I. Copyright Statement",
+                "privacy.copyright-1": "1. All poetic works (including electronic texts) on this site are protected by the Copyright Law of the People's Republic of China and international copyright laws. The poetry collection has obtained an ISBN international book number and original protection for electronic works.",
+                "privacy.copyright-2": "2. All images on the website are prohibited from being copied, modified, or used commercially without authorization.",
+                "privacy.copyright-3": "3. Users can apply for authorization to republish works via 1709691060@qq.com, and must indicate the author and original link. Legal action will be taken against any commercial reproduction, copying, printing, or selling without written authorization.",
+                "privacy.info-collection-title": "II. Scope of Information Collection",
+                "privacy.info-collection-1": "1. Necessary data:访问IP, device type",
+                "privacy.info-collection-2": "2. Optional data: Contact information provided when communicating via email",
+                "privacy.third-party-title": "III. Third-Party Services",
+                "privacy.third-party-1": "This site uses GitHub Pages basic services. For data regulations, please refer to GitHub General Privacy Statement - GitHub Docs.",
+                "privacy.user-rights-title": "IV. User Rights",
+                "privacy.user-rights-1": "Free access to this website.",
+                "privacy.policy-updates-title": "V. Policy Updates",
+                "privacy.policy-updates-1": "Updates will be announced on this website when revised. All rights to modify and interpret the privacy policy belong to Teng Ze."
+            },
+            tc: {
+                "header.title": "藤則|TENGZE",
+                "nav.about": "關於",
+                "nav.works": "作品",
+                "nav.publications": "發表與出版",
+                "nav.exhibitions": "展覽",
+                "nav.contact": "聯繫",
+                "hero.title": "藤則 TENGZE",
+                "hero.subtitle": "青年詩人 | Young Poet",
+                "about.title": "關於 / About",
+                "about.bio1": "藤則，青年詩人，現居杭州。",
+                "about.bio2": "係華語青年詩歌社群「裴安詩社」創辦人之一。",
+                "about.bio3": "詩歌作品見於海內外刊物，包括中國大陸《江南詩》《四川詩人》、中國香港《聲韻詩刊》、美國《紐約一行》《國際詩壇》，及加拿大《漂木詩刊》等。",
+                "about.bio4": "詩歌作品曾在西安詩歌社群Vitamin Poem維他命詩的幫助下參加展覽活動；作品Natural Walking入選北美WILDsound寫作節。",
+                "about.bio5": "著有詩集《午夜1點：枕頭裏的夢》（附英、日譯本）。",
+                "about.tag1": "青年詩人",
+                "about.tag2": "05後",
+                "about.tag3": "裴安詩社創辦人",
+                "works.title": "代表作品 / Selected Works",
+                "works.thorn.title": "荊棘記",
+                "works.thorn.line1": "活生生的東西，在我手下，被揉成一團代詞",
+                "works.thorn.line2": "人稱，凌駕於視角之上。圈子收斂或發散地",
+                "works.thorn.line3": "持續運動，水的波紋來回振盪，觸碰每個端點",
+                "works.thorn.line4": "我，站在最南端。你，同時是另一個我的影子",
+                "works.thorn.line5": "從北端向我投來光線，折射回去成了描述此時",
+                "works.thorn.line6": "唯一的我的相片。這就像河流從高處留下",
+                "works.thorn.line7": "不止息，也不回頭；直到到達最深處的海溝",
+                "works.thorn.line8": "時間軸重啟，你在太陽或者其他恆星的牽引下",
+                "works.thorn.line9": "瞬移到線圈的起點處再次出發。如果我是上帝",
+                "works.thorn.line10": "或者說你曾經當過上帝，那麼我們就知道",
+                "works.thorn.line11": "另一視角下，所有故事都是一個環線",
+                "works.thorn.line12": "因為我身處其中的軌道，並不斷經過",
+                "works.thorn.line13": "其他人的路徑，旋轉過程中和我身外的一切",
+                "works.thorn.line14": "擦肩而過。我擁有數不清的記憶，你可以",
+                "works.thorn.line15": "在其中，打撈任何影像，直到耗盡所有劇本",
+                "works.thorn.line16": "最後我們交叉著重疊，掛著荊棘叢留下的刺",
+                "works.thorn.line17": "成為一個光滑的球體，這就是我的所有。",
+                "works.secondhand.title": "二手煙循環",
+                "works.secondhand.line1": "如果魂靈可以穿透一切，你是否願意",
+                "works.secondhand.line2": "在地球的兩個極點搜索我的痕跡",
+                "works.secondhand.line3": "我從南極站著看天空，你卻在北極犯睏",
+                "works.secondhand.line4": "我從來沒有看到過的畫面施捨給你的腦海",
+                "works.secondhand.line5": "太陽有太陽風，月亮有隕石坑",
+                "works.secondhand.line6": "白色烏鴉也一樣有黑色的羽毛",
+                "works.secondhand.line7": "從羽毛上用你的指尖傳達給我觸覺的信號",
+                "works.secondhand.line8": "柔軟如浸在血泊裏的老鷹屍體，你們",
+                "works.secondhand.line9": "在不給它自由選擇的情況下宣佈它的身份",
+                "works.secondhand.line10": "直至永恆，污名刻在麻雀嬌小心臟上代代流傳",
+                "works.secondhand.line11": "於是你在沉默中打破沉默，在黑暗中成為黑暗",
+                "works.secondhand.line12": "在你站著的冰層上，腳底下是幾億年前的石像",
+                "works.secondhand.line13": "當時的工匠，已經可以雕刻出現在的風格",
+                "works.secondhand.line14": "——叼著香煙穿著西裝的人造神，在舞臺上",
+                "works.secondhand.line15": "聽坐席上的追隨者鼓掌歡呼，如果獲得",
+                "works.secondhand.line16": "能讓他笑起來的吹捧，他會假意自謙",
+                "works.secondhand.line17": "然後把鉛字融入灌著老鷹血的水管，通向",
+                "works.secondhand.line18": "沒有人在意的用水保護區。這樣子，我們",
+                "works.secondhand.line19": "就可以從烏鴉留下來的照片裏看到你的線索",
+                "works.secondhand.line20": "你隱藏在蟲卵裏，貪婪地吸食所謂害蟲的養分",
+                "works.secondhand.line21": "同時你也不能直視蝴蝶和蜻蜓的俯視",
+                "works.secondhand.line22": "你去啄食別人，一開始是羽毛，仍然柔軟",
+                "works.secondhand.line23": "後來你囂張了，你看不起老鷹的飛行高度",
+                "works.secondhand.line24": "金屬，被你濫用，最終我又回憶起你在北極",
+                "works.secondhand.line25": "犯睏的場景：那時我在看星星。",
+                "works.natural.title": "Natural Walking",
+                "works.natural.part1": "i. Dust-Filled Afternoon",
+                "works.natural.part2": "ii. Mirror",
+                "works.natural.part3": "iii. This Century",
+                "works.natural.part4": "iv. Lotus Blossoms",
+                "works.natural.source": "—— 收錄於WILDsound Writing Festival",
+                "works.source": "—— 選自《午夜1點：枕頭裏的夢》",
+                "publications.title": "發表與出版 / Publications",
+                "publications.books": "詩集 / Books",
+                "publications.book.title": "《午夜1點：枕頭裏的夢》",
+                "publications.book.info": "附英、日譯本 | 獨立出版，2023年",
+                "publications.book.toggle-text": "展示詳情/購買/下載",
+                "publications.book.isbn": "國際書號 ISBN",
+                "publications.book.purchase": "購買鏈接 / Purchase Links",
+                "publications.book.traditional": "繁體中文版",
+                "publications.book.english": "英文版",
+                "publications.book.japanese": "日文版",
+                "publications.book.download": "電子版下載 / E-book Download",
+                "publications.book.chinese": "中文版",
+                "publications.book.review": "詩集評介 / Book Review",
+                "publications.book.review1": "這部同時推出繁體中文/英文/日文版的詩集，不僅是詩人青春歲月的詩性凝結，更像是一場在午夜時分展開的哲思之旅，讓每一位讀者在詩句的纏繞中，洗滌白日的喧囂，觸摸靈魂的澄澈。",
+                "publications.journals": "期刊發表 / Journals",
+                "publications.journals.china": "中國大陸 / Mainland China",
+                "publications.journals.hk": "中國香港 / Hong Kong",
+                "publications.journals.us": "美國 / United States",
+                "publications.journals.ca": "加拿大 / Canada",
+                "publications.journals.j1": "《江南詩》2025年第4期",
+                "publications.journals.j2": "《四川詩人》2025年第3期",
+                "publications.journals.j3": "《聲韻詩刊》第83期",
+                "publications.journals.j4": "《紐約一行詩刊》2025年9月第3期（總第19期）",
+                "publications.journals.j5": "《國際詩壇》2025年秋季卷第20期",
+                "publications.journals.j6": "Natural Walking入選紐約WILDsound寫作節",
+                "publications.journals.j7": "《漂木詩刊》",
+                "publications.journals.link": "鏈接",
+                "exhibitions.title": "展覽 / Exhibitions",
+                "contact.title": "聯繫 / Contact",
+                "contact.description": "歡迎就詩歌創作與交流進行聯繫",
+                "contact.email": "郵件",
+                "contact.wechat": "公眾號",
+                "contact.copyright": "© 2025 藤則詩人主頁 | Teng Ze Poet. 保留所有權利。",
+                "footer.text": "本網站設計旨在展示藤則的詩歌創作與文學活動",
+                "privacy.title": "隱私政策",
+                "privacy.heading": "網站隱私政策",
+                "privacy.last-updated": "（最後更新：2025年10月6日）",
+                "privacy.copyright-title": "一、版權聲明",
+                "privacy.copyright-1": "1.本站所有詩歌作品（含電子文本）均受《中華人民共和國著作權法》和國際著作權保護法保護，詩集已獲得ISBN國際書號及電子作品原創保護。",
+                "privacy.copyright-2": "2.網站所有圖片未經授權均禁止複製、修改或商業性使用。",
+                "privacy.copyright-3": "3.用戶可通過1709691060@qq.com申請作品轉載授權，需註明作者及原文鏈接。未經本人書面授權進行商業盈利性質的轉載、複製、印刷、銷售等行為，均保留法律追訴權利。",
+                "privacy.info-collection-title": "二、信息收集範圍",
+                "privacy.info-collection-1": "1.必要數據：訪問IP、設備類型",
+                "privacy.info-collection-2": "2.可選數據：通過郵件聯繫時留下的通訊信息",
+                "privacy.third-party-title": "三、第三方服務",
+                "privacy.third-party-1": "使用Github Pages平台基礎服務，其數據規範參見GitHub General Privacy Statement - GitHub Docs。",
+                "privacy.user-rights-title": "四、用戶權利",
+                "privacy.user-rights-1": "自由訪問本網站。",
+                "privacy.policy-updates-title": "五、政策更新",
+                "privacy.policy-updates-1": "修訂時將在本網站公示更新，所有隱私政策修改與解釋權利均歸藤則所有。"
+            },
+            jp: {
+                "header.title": "藤則|TENGZE",
+                "nav.about": "紹介",
+                "nav.works": "作品",
+                "nav.publications": "発表と出版",
+                "nav.exhibitions": "展覧会",
+                "nav.contact": "お問い合わせ",
+                "hero.title": "藤則 TENGZE",
+                "hero.subtitle": "青年詩人 | Young Poet",
+                "about.title": "紹介 / About",
+                "about.bio1": "藤則は青年詩人で、現在杭州に在住しています。",
+                "about.bio2": "華語青年詩歌コミュニティ「裴安詩社」の創設者の一人です。",
+                "about.bio3": "詩作は国内外の刊行物に掲載されており、中国本土の『江南詩』『四川詩人』、中国香港の『聲韻詩刊』、アメリカの『紐約一行』『国際詩壇』、カナダの『漂木詩刊』などが含まれます。",
+                "about.bio4": "詩作品は西安の詩コミュニティVitamin Poemの協力を得て展覧会に出品されたことがあります。作品「Natural Walking」は北米のWILDsoundライティングフェスティバルに選出されました。",
+                "about.bio5": "詩集『午前1時：枕の中の夢』（英語・日本語訳付き）を著しています。",
+                "about.tag1": "青年詩人",
+                "about.tag2": "2005年代生まれ",
+                "about.tag3": "裴安詩社創設者",
+                "works.title": "代表作品 / Selected Works",
+                "works.thorn.title": "荊棘記",
+                "works.thorn.line1": "生きているものが、私の手の中で、代名詞の塊に揉まれていく",
+                "works.thorn.line2": "人称は、視点を凌駕する。輪は収束したり発散したりしながら",
+                "works.thorn.line3": "持続的に運動し、水の波紋が行ったり来たり振動し、すべての端点に触れる",
+                "works.thorn.line4": "私は最南端に立っている。あなたは、同時にもう一人の私の影である",
+                "works.thorn.line5": "北端から私に光を投げかけ、屈折して戻ってきて、この瞬間を描写する",
+                "works.thorn.line6": "唯一の私の写真。それはまるで高みから流れる川のようだ",
+                "works.thorn.line7": "止まることも、戻ることもなく。最深部の海溝に到達するまで",
+                "works.thorn.line8": "時間軸が再起動し、太陽や他の恒星の引力で",
+                "works.thorn.line9": "コイルの起点まで瞬間移動して再び出発する。もし私が神だったら",
+                "works.thorn.line10": "あるいはあなたがかつて神だったとしたら、私たちは知っているだろう",
+                "works.thorn.line11": "別の視点からは、すべての物語は環状路である",
+                "works.thorn.line12": "なぜなら私はその軌道の中にいて、絶えず",
+                "works.thorn.line13": "他者の経路を通過し、回転しながら自分の外にあるすべてのものと",
+                "works.thorn.line14": "すれ違う。私は数え切れないほどの記憶を持っている、あなたはその中から",
+                "works.thorn.line15": "あらゆる影像を引き上げることができる、すべての脚本が尽きるまで",
+                "works.thorn.line16": "最後に私たちは交錯して重なり、荊棘の茂みの残した棘を掛けて",
+                "works.thorn.line17": "滑らかな球体になる、それが私のすべてだ。",
+                "works.secondhand.title": "二手煙循環",
+                "works.secondhand.line1": "もし魂がすべてを貫通できるのなら、あなたは願いますか",
+                "works.secondhand.line2": "地球の両極で私の痕跡を捜すことを",
+                "works.secondhand.line3": "私は南極で立って空を見ているのに、あなたは北極で眠そうにしている",
+                "works.secondhand.line4": "私が一度も見たことのない画面が、あなたの脳裏に施される",
+                "works.secondhand.line5": "太陽には太陽風があり、月にはクレーターがある",
+                "works.secondhand.line6": "白いカラスにも黒い羽がある",
+                "works.secondhand.line7": "羽からあなたの指先で私に触覚の信号を伝える",
+                "works.secondhand.line8": "血に浸った鷹の死体のように柔らかく、あなたたちは",
+                "works.secondhand.line9": "それに自由な選択を与えないまま、その身元を宣言する",
+                "works.secondhand.line10": "永遠に、汚名はスズメの小さな心に刻まれ、代々伝えられる",
+                "works.secondhand.line11": "それであなたは沈黙の中で沈黙を破り、闇の中で闇になる",
+                "works.secondhand.line12": "あなたの立っている氷の上、足の下には数億年前の石像がある",
+                "works.secondhand.line13": "当時の工匠は、すでに現在の風格を彫刻できていた",
+                "works.secondhand.line14": "——タバコをくわえ、スーツを着た人造の神が、舞台の上で",
+                "works.secondhand.line15": "客席の信者たちの拍手と歓声を聞いて、もし",
+                "works.secondhand.line16": "彼を笑顔にさせるお世辞を受ければ、彼は偽って謙遜するだろう",
+                "works.secondhand.line17": "それから活字を鷹の血を満たした水道管に溶け込ませ、",
+                "works.secondhand.line18": "誰も気にしない水保護区に通じる。そうすることで、私たちは",
+                "works.secondhand.line19": "カラスの残した写真の中から、あなたの手がかりを見つけることができる",
+                "works.secondhand.line20": "あなたは虫卵の中に隠れ、いわゆる害虫の栄養を貪欲に吸収する",
+                "works.secondhand.line21": "同時にあなたは蝶やトンボの俯瞰を直視することもできない",
+                "works.secondhand.line22": "あなたは他者をつついて食べる、最初は羽で、それでも柔らかい",
+                "works.secondhand.line23": "後にあなたは傲慢になり、鷹の飛行高度を軽蔑する",
+                "works.secondhand.line24": "金属は、あなたに濫用され、最終的に私は再び北極でのあなたを思い出す",
+                "works.secondhand.line25": "眠そうな場面：そのとき私は星を見ていた。",
+                "works.natural.title": "Natural Walking",
+                "works.natural.part1": "i. Dust-Filled Afternoon",
+                "works.natural.part2": "ii. Mirror",
+                "works.natural.part3": "iii. This Century",
+                "works.natural.part4": "iv. Lotus Blossoms",
+                "works.natural.source": "—— WILDsound Writing Festivalに収録",
+                "works.source": "—— 『午前1時：枕の中の夢』より",
+                "publications.title": "発表と出版 / Publications",
+                "publications.books": "詩集 / Books",
+                "publications.book.title": "『午前1時：枕の中の夢』",
+                "publications.book.info": "英語・日本語訳付き | 独立出版、2023年",
+                "publications.book.toggle-text": "詳細を表示/購入/ダウンロード",
+                "publications.book.isbn": "ISBN",
+                "publications.book.purchase": "購入リンク / Purchase Links",
+                "publications.book.traditional": "繁体中国語版",
+                "publications.book.english": "英語版",
+                "publications.book.japanese": "日本語版",
+                "publications.book.download": "電子書籍ダウンロード / E-book Download",
+                "publications.book.chinese": "中国語版",
+                "publications.book.review": "詩集評価 / Book Review",
+                "publications.book.review1": "この詩集は繁体中国語、英語、日本語の3言語で同時に発行されており、詩人の青春時代の詩的凝縮だけでなく、真夜中に展開される哲学的な旅のようでもあり、読者一人一人が詩句の絡み合いの中で、白昼の喧騒を洗い流し、魂の澄明を触れさせてくれます。",
+                "publications.journals": "雑誌発表 / Journals",
+                "publications.journals.china": "中国本土 / Mainland China",
+                "publications.journals.hk": "中国香港 / Hong Kong",
+                "publications.journals.us": "アメリカ / United States",
+                "publications.journals.ca": "カナダ / Canada",
+                "publications.journals.j1": "『江南詩』2025年第4号",
+                "publications.journals.j2": "『四川詩人』2025年第3号",
+                "publications.journals.j3": "『聲韻詩刊』第83号",
+                "publications.journals.j4": "『紐約一行詩刊』2025年9月第3号（総第19号）",
+                "publications.journals.j5": "『国際詩壇』2025年秋巻第20号",
+                "publications.journals.j6": "Natural WalkingがニューヨークWILDsoundライティングフェスティバルに選出",
+                "publications.journals.j7": "『漂木詩刊』",
+                "publications.journals.link": "リンク",
+                "exhibitions.title": "展覧会 / Exhibitions",
+                "contact.title": "お問い合わせ / Contact",
+                "contact.description": "詩の創作と交流についてはお気軽にお問い合わせください",
+                "contact.email": "メール",
+                "contact.wechat": "公式アカウント",
+                "contact.copyright": "© 2025 藤則詩人ホームページ | Teng Ze Poet. 全著作権所有。",
+                "footer.text": "本ウェブサイトは藤則の詩的創作と文学活動を展示することを目的として設計されています",
+                "privacy.title": "プライバシーポリシー",
+                "privacy.heading": "ウェブサイトプライバシーポリシー",
+                "privacy.last-updated": "（最終更新：2025年10月6日）",
+                "privacy.copyright-title": "一、著作権に関する声明",
+                "privacy.copyright-1": "1.本サイトのすべての詩作品（電子テキストを含む）は『中華人民共和国著作権法』及び国際著作権保護法によって保護されており、詩集にはISBN国際書号及び電子作品の原創保護が付与されています。",
+                "privacy.copyright-2": "2.ウェブサイトのすべての画像は、許可なく複製、修正または商業的に使用することを禁止します。",
+                "privacy.copyright-3": "3.ユーザーは1709691060@qq.comまで作品の転載許可を申請することができますが、作者と原文のリンクを明記する必要があります。本人の書面による許可なしに商業的収益を目的とした転載、複製、印刷、販売などの行為に対しては、法的追及権を留保します。",
+                "privacy.info-collection-title": "二、情報収集の範囲",
+                "privacy.info-collection-1": "1.必要なデータ：アクセスIP、デバイスの種類",
+                "privacy.info-collection-2": "2.オプションのデータ：メールで連絡する際に残された通信情報",
+                "privacy.third-party-title": "三、第三者サービス",
+                "privacy.third-party-1": "Github Pagesプラットフォームの基本サービスを使用しており、そのデータ規範についてはGitHub General Privacy Statement - GitHub Docsを参照してください。",
+                "privacy.user-rights-title": "四、ユーザーの権利",
+                "privacy.user-rights-1": "本ウェブサイトへの自由なアクセス。",
+                "privacy.policy-updates-title": "五、ポリシーの更新",
+                "privacy.policy-updates-1": "改訂時には本ウェブサイトにて公示更新いたします。すべてのプライバシーポリシーの変更および解釈の権利は藤則に帰属します。"
+            }
+        };
+        
+        // 当前语言
+        let currentLang = 'zh';
+        const langNames = {
+            'zh': '简体中文',
+            'en': 'English',
+            'tc': '繁體中文',
+            'jp': '日本語'
+        };
+        
+        // 语言切换下拉菜单
+        document.getElementById('lang-toggle').addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('lang-dropdown').classList.toggle('hidden');
+        });
+        
+        // 点击其他区域关闭语言下拉菜单
+        document.addEventListener('click', () => {
+            document.getElementById('lang-dropdown').classList.add('hidden');
+        });
+        
+        // 选择语言
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                currentLang = option.getAttribute('data-lang');
+                document.getElementById('current-lang').textContent = langNames[currentLang];
+                document.getElementById('lang-dropdown').classList.add('hidden');
+                
+                // 根据语言设置字体
+                setFontFamily(currentLang);
+                
+                // 更新语言显示
+                updateLanguage();
+            });
+        });
+        
+        // 根据语言设置字体
+        function setFontFamily(lang) {
+            const body = document.body;
+            body.classList.remove('font-serif-sc', 'font-serif-jp', 'font-serif-tc', 'font-serif-en');
+            
+            switch(lang) {
+                case 'zh':
+                    body.classList.add('font-serif-sc');
+                    break;
+                case 'jp':
+                    body.classList.add('font-serif-jp');
+                    break;
+                case 'tc':
+                    body.classList.add('font-serif-tc');
+                    break;
+                default: // en
+                    body.classList.add('font-serif-en');
+                    break;
+            }
+        }
+        
+        // 更新语言显示
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 联系信息展开/折叠
+        document.querySelectorAll('.contact-item').forEach(item => {
+            const icon = item.querySelector('.fa-chevron-down');
+            
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0)';
+                }
+            });
+        });
+        
+        // 隐私政策展开/折叠
+        const privacyPolicy = document.querySelector('.privacy-policy');
+        const privacyIcon = privacyPolicy.querySelector('.fa-chevron-down');
+        
+        privacyPolicy.addEventListener('click', (e) => {
+            e.stopPropagation();
+            privacyPolicy.classList.toggle('active');
+            if (privacyPolicy.classList.contains('active')) {
+                privacyIcon.style.transform = 'rotate(180deg)';
+            } else {
+                privacyIcon.style.transform = 'rotate(0)';
+            }
+        });
+        
+        // 平滑滚动（调整偏移量避免导航栏遮挡）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                document.getElementById('mobile-menu').classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 计算导航栏高度并调整滚动位置
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 滚动时导航栏效果
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 滚动动画
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('slide-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            if (!section.classList.contains('slide-up')) {
+                observer.observe(section);
+            }
+        });
+        
+        // 书籍详情展开/折叠功能
+        document.querySelectorAll('.book-details-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const detailsSection = this.closest('.book-item').querySelector('.book-details');
+                const icon = this.querySelector('i');
+                
+                detailsSection.classList.toggle('hidden');
+                if (detailsSection.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    
