@@ -315,6 +315,122 @@ const pageTitles={
   contact:'contact'
 };
 
+const seoTitles={
+  zh:{
+    entry:'藤则｜青年诗人、艺术家',
+    about:'藤则简介｜青年诗人、艺术家',
+    works:'藤则诗歌代表作｜现代诗作品',
+    publications:'藤则发表履历与诗集',
+    exhibitions:'藤则诗歌展览与艺术项目',
+    contact:'联络藤则｜诗歌、编辑与策展合作'
+  },
+  zht:{
+    entry:'藤則｜青年詩人、藝術家',
+    about:'藤則簡介｜青年詩人、藝術家',
+    works:'藤則詩歌代表作｜現代詩作品',
+    publications:'藤則發表履歷與詩集',
+    exhibitions:'藤則詩歌展覽與藝術項目',
+    contact:'聯絡藤則｜詩歌、編輯與策展合作'
+  },
+  en:{
+    entry:'Tengze / Fujinori | Young Poet and Artist',
+    about:'About Tengze / Fujinori | Poet and Artist',
+    works:'Poems by Tengze / Fujinori | Selected Works',
+    publications:'Tengze / Fujinori | Publications and Poetry Book',
+    exhibitions:'Tengze / Fujinori | Poetry Exhibitions',
+    contact:'Contact Tengze / Fujinori | Poetry and Curatorial Work'
+  },
+  ja:{
+    entry:'藤則（Fujinori）｜若手詩人・アーティスト',
+    about:'藤則（Fujinori）紹介｜詩人・アーティスト',
+    works:'藤則（Fujinori）の代表作｜現代詩',
+    publications:'藤則（Fujinori）｜詩集・掲載歴',
+    exhibitions:'藤則（Fujinori）｜詩歌展示・芸術活動',
+    contact:'藤則（Fujinori）への連絡｜詩・編集・企画'
+  }
+};
+
+const seoDescriptions={
+  zh:{
+    entry:'藤则，2007年生于杭州、现居札幌的青年诗人、艺术家。浏览诗歌代表作、发表履历、诗集与展览记录。',
+    about:'藤则简介：2007年生于杭州、现居札幌的青年诗人、艺术家，华语青年诗歌社群裴安诗社创办人之一。',
+    works:'阅读青年诗人藤则的现代诗代表作，以及简体中文、繁体中文、英语和日语版本。',
+    publications:'藤则的专业发表履历、文学期刊收录、国际诗歌选本与诗集《午夜1點：枕頭裏的夢》。',
+    exhibitions:'青年诗人、艺术家藤则的诗歌展览、策展项目与现场艺术档案。',
+    contact:'联系青年诗人、艺术家藤则，洽谈诗歌、编辑、策展与国际合作。'
+  },
+  zht:{
+    entry:'藤則，2007年生於杭州、現居札幌的青年詩人、藝術家。瀏覽詩歌代表作、發表履歷、詩集與展覽記錄。',
+    about:'藤則簡介：2007年生於杭州、現居札幌的青年詩人、藝術家，華語青年詩歌社群裴安詩社創辦人之一。',
+    works:'閱讀青年詩人藤則的現代詩代表作，以及簡體中文、繁體中文、英語和日語版本。',
+    publications:'藤則的專業發表履歷、文學期刊收錄、國際詩歌選本與詩集《午夜1點：枕頭裏的夢》。',
+    exhibitions:'青年詩人、藝術家藤則的詩歌展覽、策展項目與現場藝術檔案。',
+    contact:'聯絡青年詩人、藝術家藤則，洽談詩歌、編輯、策展與國際合作。'
+  },
+  en:{
+    entry:'Tengze, also known as Fujinori, is a young poet and artist born in Hangzhou in 2007 and based in Sapporo. Explore his poems, publications and exhibitions.',
+    about:'Biography of Tengze / Fujinori, a young Chinese-language poet and artist based in Sapporo and a co-founder of Pei An Poetry Society.',
+    works:'Selected contemporary poems by Tengze / Fujinori, presented in Chinese, English and Japanese.',
+    publications:'The publication record, literary journals, international anthologies and poetry book of poet Tengze / Fujinori.',
+    exhibitions:'Poetry exhibitions, curatorial projects and installation documentation by poet and artist Tengze / Fujinori.',
+    contact:'Contact poet and artist Tengze / Fujinori for poetry, editing, curatorial and international collaborations.'
+  },
+  ja:{
+    entry:'藤則（Fujinori）は、2007年杭州生まれ、札幌在住の若手詩人・アーティスト。代表詩、掲載歴、詩集、展示記録を紹介します。',
+    about:'札幌を拠点に活動する若手詩人・アーティスト、藤則（Fujinori）の紹介。華語青年詩歌コミュニティ「裴安詩社」創設者の一人。',
+    works:'藤則（Fujinori）の現代詩代表作を、中国語、英語、日本語で紹介します。',
+    publications:'詩人・藤則（Fujinori）の詩集、文芸誌掲載、国際アンソロジー収録などの活動歴。',
+    exhibitions:'詩人・アーティスト藤則（Fujinori）の詩歌展示、キュレーション、インスタレーション記録。',
+    contact:'詩、編集、キュレーション、国際協働に関する藤則（Fujinori）への連絡先。'
+  }
+};
+
+function initStructuredData(){
+  const data={
+    '@context':'https://schema.org',
+    '@graph':[
+      {
+        '@type':'Person',
+        '@id':'https://tengze-poet.github.io/art/#person',
+        name:'藤则',
+        alternateName:['藤則','Tengze','Fujinori','藤則（Fujinori）'],
+        url:'https://tengze-poet.github.io/art/',
+        jobTitle:['青年诗人','青年詩人','Young Poet','若手詩人','Artist','アーティスト'],
+        description:'藤则（藤則／Tengze／Fujinori），2007年生于杭州、现居札幌的青年诗人、艺术家。',
+        birthPlace:{'@type':'City',name:'Hangzhou'},
+        homeLocation:{'@type':'City',name:'Sapporo'},
+        knowsAbout:['Modern poetry','Chinese poetry','Poetry editing','Poetry curation','International poetry exchange']
+      },
+      {
+        '@type':'WebSite',
+        '@id':'https://tengze-poet.github.io/art/#website',
+        url:'https://tengze-poet.github.io/art/',
+        name:'藤则／藤則 — Tengze / Fujinori',
+        inLanguage:['zh-CN','zh-Hant','en','ja'],
+        about:{'@id':'https://tengze-poet.github.io/art/#person'}
+      }
+    ]
+  };
+  const node=document.createElement('script');
+  node.type='application/ld+json';
+  node.textContent=JSON.stringify(data);
+  document.head.append(node);
+}
+
+function updateSeoMetadata(lang){
+  const page=document.body.dataset.page||'entry';
+  const title=seoTitles[lang]?.[page]||seoTitles.zht[page];
+  const description=seoDescriptions[lang]?.[page]||seoDescriptions.zht[page];
+  document.title=title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content',description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content',title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);
+
+  const canonical=document.querySelector('link[rel="canonical"]');
+  const requested=new URLSearchParams(location.search).get('lang');
+  if(canonical&&copy[requested])canonical.href=`${location.origin}${location.pathname}?lang=${requested}`;
+}
+
 function initPoeticField(){
   const page=document.body.dataset.page||'about';
   const field=document.createElement('div');
@@ -596,12 +712,14 @@ function setLanguage(language){
   if(motionControlController)motionControlController.setLanguage(lang);
   if(entryPoemsController)entryPoemsController.setLanguage(lang);
   if(poemReelController)poemReelController.setLanguage(lang);
-  const pageKey=pageTitles[document.body.dataset.page];
-  document.title=pageKey?`${copy[lang].brand} · ${copy[lang][pageKey]}`:copy[lang].brand;
+  updateSeoMetadata(lang);
   localStorage.setItem('tengze-language-v2',lang);
 }
 
 function detectPreferredLanguage(){
+  const requested=new URLSearchParams(location.search).get('lang');
+  if(copy[requested])return requested;
+
   const saved=localStorage.getItem('tengze-language-v2');
   if(copy[saved])return saved;
 
@@ -716,9 +834,13 @@ initPoemDiagrams();
 entryPoemsController=initEntryPoems();
 poemReelController=initPoemReel();
 motionControlController=initMotionControl();
+initStructuredData();
 
 document.querySelectorAll('.lang-button').forEach(button=>{
   button.addEventListener('click',()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('lang',button.dataset.lang);
+    history.replaceState(null,'',url);
     const change=()=>setLanguage(button.dataset.lang);
     if(document.startViewTransition&&!motionQuery.matches){
       document.startViewTransition(change);
