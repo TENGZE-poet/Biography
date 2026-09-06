@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="青年诗人、艺术家藤则的个人简介。">
+  <title>藤则 · 简介</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="about.html" data-i18n="brand">藤则</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" aria-current="page" href="about.html" data-i18n="intro">简介</a>
+        <a class="nav-link" href="works.html" data-i18n="works">代表作</a>
+        <a class="nav-link" href="publications.html" data-i18n="publications">发表</a>
+        <a class="nav-link" href="exhibitions.html" data-i18n="exhibitions">展览</a>
+        <a class="nav-link" href="contact.html" data-i18n="contact">联络</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Language">
+        <button class="lang-button" data-lang="zh" aria-pressed="false">简</button>
+        <button class="lang-button active" data-lang="zht" aria-pressed="true">繁</button>
+        <button class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-button" data-lang="ja" aria-pressed="false">日</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="page">
+    <section class="intro-name">
+      <div class="identity">
+        <h1 data-i18n="brand">藤则</h1>
+        <p class="intro-role" data-i18n="role">青年诗人，艺术家</p>
+      </div>
+      <div class="poem-reel" data-poem-reel>
+        <blockquote class="poem-fragment">
+          <p class="fragment-copy">
+            <span class="fragment-line" data-fragment-line>吃鱼的鸟把天空划开</span>
+            <span class="fragment-line" data-fragment-line>小船和大船在相同的时间里，带着泪</span>
+            <span class="fragment-line" data-fragment-line>又奔赴相反的航线。</span>
+          </p>
+          <footer class="fragment-meta">
+            <cite data-fragment-source>——《鲤鱼门》</cite>
+            <span data-fragment-count>01 / 10</span>
+          </footer>
+        </blockquote>
+        <div class="reel-controls">
+          <div class="reel-progress" aria-hidden="true"><span></span></div>
+          <button type="button" data-reel-prev data-i18n-aria="previousExcerpt" aria-label="上一段诗句">←</button>
+          <button type="button" data-reel-pause aria-label="暂停轮换" aria-pressed="false">Ⅱ</button>
+          <button type="button" data-reel-next data-i18n-aria="nextExcerpt" aria-label="下一段诗句">→</button>
+        </div>
+        <span class="sr-only" data-reel-status aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="bio">
+      <span class="bio-label" data-i18n="aboutLabel">简介</span>
+      <div class="bio-copy">
+        <p data-i18n="bio1">藤则，青年诗人，艺术家。2007年出生于杭州，现居札幌。</p>
+        <p data-i18n="bio2">系华语青年诗歌社群“裴安诗社”创办人之一。长期从事现代诗的编辑、审稿和策展。</p>
+        <p data-i18n="bio3">诗歌作品曾在西安诗歌Vitamin Poem维他命诗、保定偏爱书店“液体诗歌展”等社群和活动参与展览。</p>
+        <p data-i18n="bio4">著有诗集《午夜1點：枕頭裏的夢》。</p>
+        <p data-i18n="bio5">我希望通过在文本中进行实验和模拟，构建一个不属于现实却又和现实相互重叠的世界。同时我也热衷于进行现代诗的推广和国际化活动，例如曾受邀参加“诗歌24小时”、策划东京“深水炸弹”诗歌展等活动。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span data-year></span> <span data-i18n="brand">藤则</span></span><span>01 / 05</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
