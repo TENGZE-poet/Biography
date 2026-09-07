@@ -399,6 +399,7 @@ function initStructuredData(){
         description:'藤则（藤則／Tengze／Fujinori），2007年生于杭州、现居札幌的青年诗人、艺术家。',
         birthPlace:{'@type':'City',name:'Hangzhou'},
         homeLocation:{'@type':'City',name:'Sapporo'},
+        sameAs:['https://www.instagram.com/fujinori2007/'],
         knowsAbout:['Modern poetry','Chinese poetry','Poetry editing','Poetry curation','International poetry exchange']
       },
       {
